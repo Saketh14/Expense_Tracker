@@ -1,0 +1,397 @@
+# Expense Tracker Application
+
+A full-stack web application for tracking personal income and expenses with visualization and analytics features.
+
+## 🚀 Features
+
+- **User Authentication**
+  - Secure registration and login
+  - Password encryption
+  - Session management
+
+- **Transaction Management**
+  - Add/Edit/Delete transactions
+  - Categorize transactions (Income/Expense)
+  - Multiple expense categories (Food, Entertainment, etc.)
+  - Date-wise tracking
+
+- **Analytics & Visualization**
+  - Visual representation of income vs expenses
+  - Category-wise analysis
+  - Custom date range filters
+  - Progress tracking
+  - Turnover analysis
+
+- **Responsive Design**
+  - Mobile-friendly interface
+  - Clean and intuitive UI
+  - Real-time updates
+
+## 🛠️ Tech Stack
+
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- bcryptjs (password encryption)
+- moment.js (date handling)
+
+### Frontend
+- React.js
+- Ant Design (UI components)
+- Material-UI components
+- Axios (HTTP client)
+- React Router (navigation)
+
+## 📦 Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone [repository-url]
+   cd expense-tracker
+   ```
+
+2. **Install dependencies**
+   ```bash
+   # Install backend dependencies
+   npm install
+
+   # Install frontend dependencies
+   cd client
+   npm install
+   ```
+
+3. **Environment Setup**
+   Create a `.env` file in the root directory:
+   ```env
+   DB_USERNAME=your_mongodb_username
+   DB_PASSWORD=your_mongodb_password
+   NODE_ENV=development
+   ```
+
+4. **Database Setup**
+   - Create a MongoDB database
+   - Update the connection string in `dbConnect.js`
+
+## 🚀 Running the Application
+
+1. **Development Mode**
+   ```bash
+   # Start backend server (from root directory)
+   npm start
+
+   # Start frontend development server (from client directory)
+   cd client
+   npm start
+   ```
+   - Backend will run on: `http://localhost:5000`
+   - Frontend will run on: `http://localhost:3000`
+
+2. **Production Mode**
+   ```bash
+   # Build frontend
+   cd client
+   npm run build
+
+   # Start production server (from root directory)
+   NODE_ENV=production npm start
+   ```
+
+## 🧪 Running Tests
+
+```bash
+# Run all tests
+npm test
+
+# Run tests with coverage
+npm run test:coverage
+
+# Run tests in watch mode
+npm run test:watch
+```
+
+## 📁 Project Structure
+
+```
+expense-tracker/
+├── client/                 # Frontend React application
+│   ├── public/
+│   └── src/
+│       ├── components/     # React components
+│       └── resources/      # Styles and assets
+├── models/                 # MongoDB models
+├── routes/                 # API routes
+├── tests/                  # Test files
+├── dbConnect.js           # Database configuration
+└── server.js              # Express server setup
+```
+
+## 🔑 API Endpoints
+
+### User Routes
+- `POST /api/users/register` - Register new user
+- `POST /api/users/login` - User login
+
+### Transaction Routes
+- `POST /api/transactions/add-transaction` - Add new transaction
+- `POST /api/transactions/edit-transaction` - Edit existing transaction
+- `POST /api/transactions/delete-transaction` - Delete transaction
+- `POST /api/transactions/get-all-transactions` - Get user transactions
+
+## 💡 Usage
+
+1. **User Registration/Login**
+   - Register with name, email, and password
+   - Login with registered credentials
+
+2. **Managing Transactions**
+   - Click "ADD NEW" to create transaction
+   - Fill in amount, type, category, date, and description
+   - Edit/Delete existing transactions using action buttons
+
+3. **Viewing Analytics**
+   - Select date range from filter options
+   - View category-wise breakdown
+   - Check income vs expense ratio
+   - Monitor turnover statistics
+
+## 🔐 Security Features
+
+- Password hashing using bcrypt
+- MongoDB injection protection
+- Input validation and sanitization
+- Secure session management
+
+## 🧪 Testing
+
+The project includes comprehensive test suites:
+
+- **Backend Tests:**
+  - API endpoint testing
+  - Database operations
+  - Authentication flows
+  - Transaction management
+
+- **Frontend Tests:**
+  - Component rendering
+  - User interactions
+  - Form validations
+  - State management
+
+## 📦 Dependencies
+
+### Backend Dependencies
+```json
+{
+  "bcryptjs": "^2.4.3",
+  "dotenv": "^16.0.0",
+  "express": "^4.17.3",
+  "mongoose": "^6.2.9",
+  "moment": "^2.29.1"
+}
+```
+
+### Frontend Dependencies
+```json
+{
+  "@ant-design/icons": "^4.7.0",
+  "@mui/material": "^5.0.0",
+  "antd": "^4.19.3",
+  "axios": "^0.26.1",
+  "react": "^17.0.2",
+  "react-router-dom": "^6.2.2"
+}
+```
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a new branch (`git checkout -b feature/improvement`)
+3. Commit changes (`git commit -am 'Add new feature'`)
+4. Push to branch (`git push origin feature/improvement`)
+5. Create Pull Request
+
+# Expense Tracker Application
+
+A full-stack web application for tracking personal income and expenses with visualization and analytics features.
+
+## 🚀 Features
+
+- **User Authentication**
+  - Secure registration and login
+  - Password encryption
+  - Session management
+
+- **Transaction Management**
+  - Add/Edit/Delete transactions
+  - Categorize transactions (Income/Expense)
+  - Multiple expense categories (Food, Entertainment, etc.)
+  - Date-wise tracking
+
+- **Analytics & Visualization**
+  - Visual representation of income vs expenses
+  - Category-wise analysis
+  - Custom date range filters
+  - Progress tracking
+  - Turnover analysis
+
+- **Responsive Design**
+  - Mobile-friendly interface
+  - Clean and intuitive UI
+  - Real-time updates
+
+## 🛠️ Tech Stack
+
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- bcryptjs (password encryption)
+- moment.js (date handling)
+
+### Frontend
+- React.js
+- Ant Design (UI components)
+- Material-UI components
+- Axios (HTTP client)
+- React Router (navigation)
+
+## 📦 Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone [repository-url]
+   cd expense-tracker
+   ```
+
+2. **Install dependencies**
+   ```bash
+   # Install backend dependencies
+   npm install
+
+   # Install frontend dependencies
+   cd client
+   npm install
+   ```
+
+3. **Environment Setup**
+   Create a `.env` file in the root directory:
+   ```env
+   DB_USERNAME=your_mongodb_username
+   DB_PASSWORD=your_mongodb_password
+   NODE_ENV=development
+   ```
+
+4. **Database Setup**
+   - Create a MongoDB database
+   - Update the connection string in `dbConnect.js`
+
+## 🚀 Running the Application
+
+1. **Development Mode**
+   ```bash
+   # Start backend server (from root directory)
+   npm start
+
+   # Start frontend development server (from client directory)
+   cd client
+   npm start
+   ```
+   - Backend will run on: `http://localhost:5000`
+   - Frontend will run on: `http://localhost:3000`
+
+2. **Production Mode**
+   ```bash
+   # Build frontend
+   cd client
+   npm run build
+
+   # Start production server (from root directory)
+   NODE_ENV=production npm start
+   ```
+
+## 🧪 Running Tests
+
+```bash
+# Run all tests
+npm test
+
+# Run tests with coverage
+npm run test:coverage
+
+# Run tests in watch mode
+npm run test:watch
+```
+
+## 📁 Project Structure
+
+```
+expense-tracker/
+├── client/                 # Frontend React application
+│   ├── public/
+│   └── src/
+│       ├── components/     # React components
+│       └── resources/      # Styles and assets
+├── models/                 # MongoDB models
+├── routes/                 # API routes
+├── tests/                  # Test files
+├── dbConnect.js           # Database configuration
+└── server.js              # Express server setup
+```
+
+## 🔑 API Endpoints
+
+### User Routes
+- `POST /api/users/register` - Register new user
+- `POST /api/users/login` - User login
+
+### Transaction Routes
+- `POST /api/transactions/add-transaction` - Add new transaction
+- `POST /api/transactions/edit-transaction` - Edit existing transaction
+- `POST /api/transactions/delete-transaction` - Delete transaction
+- `POST /api/transactions/get-all-transactions` - Get user transactions
+
+## 💡 Usage
+
+1. **User Registration/Login**
+   - Register with name, email, and password
+   - Login with registered credentials
+
+2. **Managing Transactions**
+   - Click "ADD NEW" to create transaction
+   - Fill in amount, type, category, date, and description
+   - Edit/Delete existing transactions using action buttons
+
+3. **Viewing Analytics**
+   - Select date range from filter options
+   - View category-wise breakdown
+   - Check income vs expense ratio
+   - Monitor turnover statistics
+
+## 🔐 Security Features
+
+- Password hashing using bcrypt
+- MongoDB injection protection
+- Input validation and sanitization
+- Secure session management
+
+## 🧪 Testing
+
+The project includes comprehensive test suites:
+
+- **Backend Tests:**
+  - API endpoint testing
+  - Database operations
+  - Authentication flows
+  - Transaction management
+
+- **Frontend Tests:**
+  - Component rendering
+  - User interactions
+  - Form validations
+  - State management
+
+
+

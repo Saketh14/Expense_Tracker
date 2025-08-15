@@ -1,0 +1,36 @@
+.budget-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+  
+  .category-name {
+    font-weight: 500;
+    color: #333;
+  }
+  
+  .current-budget {
+    font-size: 0.9em;
+    color: #666;
+  }
+  
+  .budget-input {
+    width: 100%;
+    padding: 8px 12px;
+  }
+  
+  /* Override ant-design default styles */
+  .ant-form-item {
+    margin-bottom: 16px;
+  }
+  
+  .ant-modal-footer {
+    border-top: 1px solid #f0f0f0;
+    padding: 16px 24px;
+  }
+  
+  .ant-form-item-label > label {
+    height: auto;
+    margin-bottom: 4px;
+  }

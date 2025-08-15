@@ -28,6 +28,7 @@ router.post('/register', async function (req, res) {
     await user.save();
     res.send('User Registered Successfully');
   } catch (error) {
+    console.log(error)
     res.status(500).json(error);
   }
 });

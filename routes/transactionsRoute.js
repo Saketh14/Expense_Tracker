@@ -2,6 +2,8 @@ const express = require("express");
 const Transaction = require("../models/Transaction");
 const router = express.Router();
 const moment = require("moment");
+
+// Add transaction route (POST)
 router.post("/add-transaction", async function (req, res) {
   try {
     const newtransaction = new Transaction(req.body);
@@ -12,6 +14,7 @@ router.post("/add-transaction", async function (req, res) {
   }
 });
 
+// Edit transaction route (POST)
 router.post("/edit-transaction", async function (req, res) {
   try {
     await Transaction.findOneAndUpdate({_id : req.body.transactionId} , req.body.payload)
@@ -21,38 +24,40 @@ router.post("/edit-transaction", async function (req, res) {
   }
 });
 
+// Delete transaction route (POST)
 router.post("/delete-transaction", async function (req, res) {
   try {
     await Transaction.findOneAndDelete({_id : req.body.transactionId})
-    res.send("Transaction Updated Successfully");
+    res.send("Transaction Deleted Successfully"); // Fixed success message
   } catch (error) {
     res.status(500).json(error);
   }
 });
 
-router.post("/get-all-transactions", async (req, res) => {
-  const { frequency, selectedRange , type } = req.body;
+// Get all transactions route (GET)
+router.get("/get-all-transactions", async (req, res) => {
   try {
-    const transactions = await Transaction.find({
-      ...(frequency !== "custom"
-        ? {
-            date: {
-              $gt: moment().subtract(Number(req.body.frequency), "d").toDate(),
-            },
-          }
-        : {
-            date: {
-              $gte: selectedRange[0],
-              $lte: selectedRange[1],
-            },
-          }),
-      userid: req.body.userid,
-      ...(type!=='all' && {type})
-    });
+    const { type, userid } = req.query;
+    console.log('Query parameters:', { type, userid });
 
-    res.send(transactions);
+    // Build query
+    const query = { userid };
+    
+    // Add type filter if not 'all'
+    if (type && type !== 'all') {
+      query.type = type;
+    }
+
+    console.log('MongoDB query:', query);
+
+    // Get all transactions for the user
+    const transactions = await Transaction.find(query).sort({ date: -1 });
+    console.log('Found transactions:', transactions.length);
+
+    res.json(transactions);
   } catch (error) {
-    res.status(500).json(error);
+    console.error('Error in get-all-transactions:', error);
+    res.status(500).json({ error: error.message });
   }
 });
 

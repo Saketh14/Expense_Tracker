@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import AddEditTransaction from "../components/AddEditTransaction";
 import DefaultLayout from "../components/DefaultLayout";
 import Spinner from "../components/Spinner";
+import BudgetManagement from "../components/BudgetManagement";
 import "../resources/transactions.css";
 import {
   UnorderedListOutlined,
@@ -14,9 +15,10 @@ import {
 import moment from "moment";
 import Analytics from "../components/Analytics";
 const { RangePicker } = DatePicker;
+
 function Home() {
-  const [showAddEditTransactionModal, setShowAddEditTransactionModal] =
-    useState(false);
+  const [showAddEditTransactionModal, setShowAddEditTransactionModal] = useState(false);
+  const [showBudgetModal, setShowBudgetModal] = useState(false);
   const [selectedItemForEdit, setSelectedItemForEdit] = useState(null);
   const [loading, setLoading] = useState(false);
   const [transactionsData, setTransactionsData] = useState([]);
@@ -24,23 +26,38 @@ function Home() {
   const [type, setType] = useState("all");
   const [selectedRange, setSelectedRange] = useState([]);
   const [viewType, setViewType] = useState("table");
+
+  const categories = [
+    "salary",
+    "entertainment",
+    "freelance",
+    "food",
+    "travel",
+    "investment",
+    "education",
+    "medical",
+    "tax",
+  ];
+
   const getTransactions = async () => {
     try {
       const user = JSON.parse(localStorage.getItem("expense-tracker-user"));
-
       setLoading(true);
-      const response = await axios.post(
-        "/api/transactions/get-all-transactions",
-        {
+      
+      const response = await axios.get("/api/transactions/get-all-transactions", {
+        params: {
           userid: user._id,
           frequency,
           ...(frequency === "custom" && { selectedRange }),
           type,
         }
-      );
+      });
+      
+      console.log('Transactions response:', response.data);
       setTransactionsData(response.data);
       setLoading(false);
     } catch (error) {
+      console.error('Error fetching transactions:', error);
       setLoading(false);
       message.error("Something went wrong");
     }
@@ -109,8 +126,6 @@ function Home() {
     },
   ];
 
-  const getPaginationConfiguration = (pageSize) => transactionsData.length > pageSize ? {pageSize} : false
-
   return (
     <DefaultLayout>
       {loading && <Spinner />}
@@ -148,21 +163,23 @@ function Home() {
           <div>
             <div className="view-switch mx-5">
               <UnorderedListOutlined
-                className={`mx-3 ${
-                  viewType === "table" ? "active-icon" : "inactive-icon"
-                } `}
+                className={`mx-3 ${viewType === "table" ? "active-icon" : "inactive-icon"}`}
                 onClick={() => setViewType("table")}
                 size={30}
               />
               <AreaChartOutlined
-                className={`${
-                  viewType === "analytics" ? "active-icon" : "inactive-icon"
-                } `}
+                className={`${viewType === "analytics" ? "active-icon" : "inactive-icon"}`}
                 onClick={() => setViewType("analytics")}
                 size={30}
               />
             </div>
           </div>
+          <button
+            className="primary mx-2"
+            onClick={() => setShowBudgetModal(true)}
+          >
+            MANAGE BUDGETS
+          </button>
           <button
             className="primary"
             onClick={() => setShowAddEditTransactionModal(true)}
@@ -175,10 +192,10 @@ function Home() {
       <div className="table-analtics">
         {viewType === "table" ? (
           <div className="table">
-            <Table columns={columns} dataSource={transactionsData} pagination={getPaginationConfiguration(10)}/>
+            <Table columns={columns} dataSource={transactionsData} />
           </div>
         ) : (
-          <Analytics transactions={transactionsData} type={type}/>
+          <Analytics transactions={transactionsData} type={type} />
         )}
       </div>
 
@@ -189,6 +206,14 @@ function Home() {
           selectedItemForEdit={selectedItemForEdit}
           getTransactions={getTransactions}
           setSelectedItemForEdit={setSelectedItemForEdit}
+        />
+      )}
+
+      {showBudgetModal && (
+        <BudgetManagement
+          visible={showBudgetModal}
+          onCancel={() => setShowBudgetModal(false)}
+          categories={categories}
         />
       )}
     </DefaultLayout>

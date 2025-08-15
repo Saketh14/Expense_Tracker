@@ -10,7 +10,7 @@ const dbName = 'expense'; // replace with your actual database name
 const dbHost = 'cluster0.mjocc.mongodb.net';
 
 mongoose.connect(
-  `mongodb+srv://${dbUsername}:${dbPassword}@${dbHost}/${dbName}?retryWrites=true&w=majority`,
+  `mongodb+srv://potnuripraveen284:G3WNzynTc3v0BC47@cluster0.olmeyii.mongodb.net/?retryWrites=true&w=majority`,
   { useNewUrlParser: true, useUnifiedTopology: true }
 );
 
